@@ -54,8 +54,15 @@ if ! command -v jq >/dev/null 2>&1; then
 fi
 
 [ -f "$settings" ] || echo '{}' >"$settings"
+# Keep the file's own indentation, so the diff is only the new entries.
+indent=(--indent 2)
+if grep -q "^$(printf '\t')" "$settings"; then
+	indent=(--tab)
+elif grep -q '^    "' "$settings"; then
+	indent=(--indent 4)
+fi
 tmp=$(mktemp)
-jq --arg cmd "$CMD" '
+jq "${indent[@]}" --arg cmd "$CMD" '
 	def add(event; secs):
 		.hooks[event] = ((.hooks[event] // [])
 			| if any(.[]; any(.hooks[]?; .command == $cmd)) then .

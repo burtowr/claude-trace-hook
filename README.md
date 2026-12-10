@@ -34,7 +34,7 @@ Then commit and push `.claude/` to your default branch, because cloud sessions s
 
 That's the whole setup. Traces now land on a `traces` branch of the same repo.
 
-Prefer to read before you pipe to bash? [`install.sh`](install.sh) is 76 lines. It copies [`upload-trace.sh`](upload-trace.sh) to `.claude/hooks/` and adds `Stop` and `SessionEnd` entries to `.claude/settings.json`, keeping what is already there.
+Prefer to read before you pipe to bash? [`install.sh`](install.sh) is 83 lines. It copies [`upload-trace.sh`](upload-trace.sh) to `.claude/hooks/` and adds `Stop` and `SessionEnd` entries to `.claude/settings.json`, keeping what is already there.
 
 ### One private repo for all your traces (recommended)
 
