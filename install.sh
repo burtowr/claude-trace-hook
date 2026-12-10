@@ -58,7 +58,7 @@ fi
 indent=(--indent 2)
 if grep -q "^$(printf '\t')" "$settings"; then
 	indent=(--tab)
-elif grep -q '^    "' "$settings"; then
+elif ! grep -q '^  "' "$settings" && grep -q '^    "' "$settings"; then
 	indent=(--indent 4)
 fi
 tmp=$(mktemp)
