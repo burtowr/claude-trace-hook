@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; }
+  body {
+    background: #0c0e11;
+    color: #eceef1;
+    font-family: -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: grid;
+    grid-template-columns: 1fr 500px;
+    gap: 56px;
+    padding: 64px 68px;
+    position: relative;
+    overflow: hidden;
+  }
+  body::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(700px 420px at 88% 8%, rgba(110, 231, 160, 0.10), transparent 70%),
+      radial-gradient(600px 400px at 0% 100%, rgba(110, 231, 160, 0.05), transparent 70%);
+  }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .left { position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+  .repo { font-size: 21px; color: #8b93a1; letter-spacing: 0.01em; }
+  .repo b { color: #eceef1; font-weight: 500; }
+  h1 { font-size: 68px; line-height: 1.04; letter-spacing: -0.035em; font-weight: 700; margin-top: 44px; }
+  h1 span { color: #6ee7a0; }
+  .sub { font-size: 25px; line-height: 1.4; color: #a4abb8; margin-top: 26px; max-width: 560px; }
+  .flow { display: flex; align-items: center; gap: 14px; font-size: 18px; }
+  .chip { border: 1px solid #2a2f38; background: #14171c; border-radius: 10px; padding: 11px 16px; color: #d5d9e0; white-space: nowrap; }
+  .chip.on { border-color: rgba(110, 231, 160, 0.55); color: #6ee7a0; background: rgba(110, 231, 160, 0.07); }
+  .arrow { color: #566070; font-size: 20px; }
+
+  .panel {
+    position: relative;
+    align-self: center;
+    background: #12151a;
+    border: 1px solid #262b33;
+    border-radius: 16px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+  }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 15px 18px; border-bottom: 1px solid #22262d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: #2c313a; }
+  .bar .name { margin-left: 10px; font-size: 16px; color: #8b93a1; }
+  .tree { padding: 24px 26px 26px; font-size: 19px; line-height: 1.72; color: #c9ced7; white-space: pre; }
+  .tree .dim { color: #5d6675; }
+  .tree .dir { color: #eceef1; }
+  .tree .hi { color: #6ee7a0; }
+  .tree .note { color: #6b7483; }
+  .commit { border-top: 1px solid #22262d; padding: 16px 26px 18px; font-size: 16px; color: #8b93a1; display: flex; align-items: center; gap: 12px; }
+  .commit .ok { color: #6ee7a0; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div>
+      <div class="repo mono">burtowr / <b>claude-trace-hook</b></div>
+      <h1>Keep every<br>cloud agent <span>trace.</span></h1>
+      <p class="sub">A tiny hook for Claude Code cloud sessions. The full transcript, pushed to your own private repo at the end of every turn.</p>
+    </div>
+    <div class="flow mono">
+      <div class="chip">cloud session</div><div class="arrow">→</div>
+      <div class="chip on">Stop hook</div><div class="arrow">→</div>
+      <div class="chip">git push</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="name mono">you/claude-traces · private</div></div>
+<div class="tree mono"><span class="dir">my-app/</span>
+<span class="dim">└─</span> <span class="dir">2026-12-10_74ae2295…/</span>
+   <span class="dim">├─</span> <span class="hi">transcript.jsonl</span>   <span class="note">424 KB</span>
+   <span class="dim">├─</span> <span class="dir">subagents/</span>
+   <span class="dim">│  └─</span> agent-a8a7b5a1.jsonl
+   <span class="dim">├─</span> meta.json
+   <span class="dim">└─</span> upload.log</div>
+    <div class="commit mono"><span class="ok">✓</span> trace: my-app 74ae2295 (Stop)</div>
+  </div>
+</body>
+</html>
