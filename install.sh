@@ -36,9 +36,9 @@ if [ -n "$traces_repo" ]; then
 	tmp=$(mktemp)
 	# shellcheck disable=SC2016 # literal text, expanded later by Claude Code / the hook
 	sed 's#^TRACE_REPO="${TRACE_REPO:-}"#TRACE_REPO="${TRACE_REPO:-'"$traces_repo"'}"#' "$hook" >"$tmp"
-	mv "$tmp" "$hook"
+	cat "$tmp" >"$hook" && rm -f "$tmp"
 fi
-chmod +x "$hook"
+chmod 755 "$hook"
 echo "wrote ${hook#"$root"/}"
 
 if ! command -v jq >/dev/null 2>&1; then
@@ -62,7 +62,7 @@ jq --arg cmd "$CMD" '
 			  else . + [{hooks: [{type: "command", command: $cmd, timeout: secs}]}] end);
 	add("Stop"; 60) | add("SessionEnd"; 30)
 ' "$settings" >"$tmp"
-mv "$tmp" "$settings"
+cat "$tmp" >"$settings" && rm -f "$tmp"
 echo "updated ${settings#"$root"/}"
 
 echo
